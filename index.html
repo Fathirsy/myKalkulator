@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Calendar - Fathir's Innovation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        aquaLight: '#00F5FF',
+                        aquaNeon: '#00E5E5',
+                        aquaDeep: '#008B8B',
+                        darkBg: '#0F172A',
+                        softGray: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        .aqua-gradient {
+            background: linear-gradient(135deg, #008B8B 0%, #00E5E5 100%);
+        }
+        .aqua-soft-gradient {
+            background: linear-gradient(135deg, rgba(0, 139, 139, 0.1) 0%, rgba(0, 229, 225, 0.1) 100%);
+        }
+        .neon-glow-aqua {
+            box-shadow: 0 0 20px rgba(0, 229, 229, 0.4);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00E5E5;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #008B8B;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-softGray text-slate-800 dark:bg-darkBg dark:text-slate-200">
+
+    <!-- Theme Toggle -->
+    <div class="fixed bottom-6 left-6 z-[100]">
+        <button onclick="toggleDarkMode()" class="bg-white dark:bg-slate-800 p-4 rounded-full shadow-2xl border-2 border-aquaNeon hover:border-aquaLight hover:scale-110 transition-all flex items-center justify-center neon-glow-aqua group">
+            <span id="themeIcon" class="text-2xl group-hover:rotate-12 transition-transform">🌙</span>
+        </button>
+    </div>
+
+    <!-- SECTION 1: Navigasi -->
+    <nav class="sticky top-0 z-50 bg-white/95 dark:bg-darkBg/95 backdrop-blur-md shadow-lg border-b-4 border-aquaDeep transition-colors">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex space-x-6 font-bold text-slate-500 dark:text-slate-400">
+                <a href="#home" class="hover:text-aquaNeon transition-colors text-sm md:text-base">Home</a>
+                <a href="#calendar" class="hover:text-aquaDeep transition-colors text-sm md:text-base">Calendar</a>
+                <a href="#notes" class="hover:text-aquaLight transition-colors text-sm md:text-base">Notes</a>
+            </div>
+            <h1 class="text-xl md:text-2xl font-black tracking-tighter flex items-center gap-1">
+                <span class="text-aquaDeep">Daily</span> 
+                <span class="text-aquaNeon">Calendar</span>
+                <span class="w-2 h-2 bg-aquaNeon rounded-full animate-ping ml-1"></span>
+            </h1>
+        </div>
+        <!-- Decorative Split Line (No Yellow) -->
+        <div class="h-1.5 w-full flex">
+            <div class="h-full w-1/2 bg-aquaDeep"></div>
+            <div class="h-full w-1/2 bg-aquaNeon"></div>
+        </div>
+    </nav>
+
+    <!-- SECTION 2: Hero -->
+    <section id="home" class="pt-16 pb-12 text-center relative overflow-hidden">
+        <div class="absolute -top-20 -left-20 w-64 h-64 bg-aquaDeep/10 rounded-full blur-[100px]"></div>
+        <div class="absolute top-40 -right-20 w-64 h-64 bg-aquaNeon/5 rounded-full blur-[100px]"></div>
+        
+        <h2 class="text-4xl md:text-6xl font-black mb-4 tracking-tight text-slate-900 dark:text-white">
+            Hi, <span class="text-aquaDeep">Fathir</span><span class="text-aquaNeon">!</span>
+        </h2>
+        <p class="text-slate-500 dark:text-slate-400 max-w-lg mx-auto px-6 text-sm md:text-lg font-medium leading-relaxed italic">
+            Blending <span class="text-aquaDeep font-black">Deep Logic</span> with <span class="text-aquaNeon font-black">Neon Vision</span>.
+        </p>
+    </section>
+
+    <!-- SECTION 3: Calendar -->
+    <section id="calendar" class="py-12">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="flex flex-col gap-1">
+                        <div class="w-8 h-2 bg-aquaDeep rounded-full"></div>
+                        <div class="w-12 h-2 bg-aquaNeon rounded-full"></div>
+                        <div class="w-10 h-2 bg-aquaLight rounded-full opacity-50"></div>
+                    </div>
+                    <h3 class="text-2xl font-black dark:text-white uppercase tracking-tighter">Calendar Hub</h3>
+                </div>
+                <div class="flex gap-3 bg-white dark:bg-slate-800 p-3 rounded-3xl shadow-xl border-2 border-aquaDeep/20">
+                    <select id="yearSelect" class="bg-transparent px-3 py-1 outline-none cursor-pointer font-black text-aquaDeep">
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                    </select>
+                    <div class="w-px h-6 bg-slate-200 dark:bg-slate-700 self-center"></div>
+                    <select id="monthSelect" class="bg-transparent px-3 py-1 outline-none cursor-pointer font-black text-aquaNeon">
+                        <option value="0">January</option><option value="1">February</option><option value="2">March</option>
+                        <option value="3">April</option><option value="4">May</option><option value="5">June</option>
+                        <option value="6">July</option><option value="7">August</option><option value="8">September</option>
+                        <option value="9">October</option><option value="10">November</option><option value="11">December</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Calendar Grid Container -->
+            <div class="bg-white dark:bg-slate-800 p-6 md:p-12 rounded-[4rem] border-t-[12px] border-aquaDeep border-b-[12px] border-aquaNeon shadow-2xl relative overflow-hidden">
+                <div class="grid grid-cols-7 gap-1 md:gap-4 mb-10 text-center font-black text-slate-400 dark:text-slate-500 text-[10px] md:text-sm uppercase tracking-[0.4em]">
+                    <div class="text-aquaDeep opacity-60">Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div class="text-aquaNeon">Sat</div>
+                </div>
+                <div id="calendarGrid" class="grid grid-cols-7 gap-y-8 gap-x-2 text-center items-center justify-items-center">
+                    <!-- JS will populate -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: Entry & Logs -->
+    <section id="notes" class="py-20 bg-white dark:bg-slate-900 transition-colors">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Add Note -->
+                <div class="bg-slate-50 dark:bg-slate-800/50 p-10 rounded-[3.5rem] shadow-2xl border-2 border-aquaDeep/10 relative">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-aquaDeep text-white px-8 py-2 rounded-full font-black text-xs tracking-[0.3em] uppercase">
+                        New Entry
+                    </div>
+                    <div class="space-y-6 pt-4">
+                        <input type="text" id="noteTitle" placeholder="Agenda Title" class="w-full p-6 bg-white dark:bg-slate-900 border-2 border-slate-100 dark:border-slate-700 rounded-[2rem] focus:border-aquaNeon outline-none transition-all font-bold text-lg shadow-sm">
+                        <textarea id="noteContent" rows="4" placeholder="Describe your plan..." class="w-full p-6 bg-white dark:bg-slate-900 border-2 border-slate-100 dark:border-slate-700 rounded-[2rem] focus:border-aquaDeep outline-none transition-all font-medium shadow-sm"></textarea>
+                        <button onclick="addNote()" class="w-full aqua-gradient text-white font-black text-xl py-6 rounded-[2rem] transition-all transform active:scale-95 shadow-xl hover:brightness-110 hover:neon-glow-aqua">
+                            COMMIT TO LOG
+                        </button>
+                    </div>
+                </div>
+
+                <!-- List Section -->
+                <div>
+                    <div class="flex justify-between items-end mb-10">
+                        <div>
+                            <h3 class="text-3xl font-black dark:text-white tracking-tight text-aquaDeep">Active Logs</h3>
+                            <div class="h-1.5 w-20 bg-aquaNeon mt-2 rounded-full"></div>
+                        </div>
+                        <span class="bg-aquaDeep text-white px-6 py-2 rounded-2xl text-xs font-black tracking-widest uppercase shadow-lg">
+                            Tasks: <span id="totalNotes">0</span>
+                        </span>
+                    </div>
+                    <div id="notesList" class="space-y-6 max-h-[600px] overflow-y-auto pr-4 custom-scrollbar">
+                        <p class="text-slate-400 italic font-medium text-center py-20">Scanning for logs... No data detected.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 dark:bg-black py-20 text-center transition-colors relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 aqua-gradient"></div>
+        <div class="flex justify-center gap-2 mb-6">
+            <div class="w-2 h-2 bg-aquaDeep rounded-full"></div>
+            <div class="w-2 h-2 bg-aquaNeon rounded-full"></div>
+            <div class="w-2 h-2 bg-aquaLight rounded-full"></div>
+        </div>
+        <p class="text-white text-xl font-black tracking-[0.5em] uppercase">
+            <span class="text-aquaDeep">FATHIR</span> <span class="text-aquaNeon">OS</span>
+        </p>
+        <p class="text-slate-600 mt-4 text-[10px] font-bold tracking-[0.3em] uppercase">&copy; 2026 INNOVATION TERMINAL • VER 2.5</p>
+    </footer>
+
+    <script>
+        let notes = [];
+        const calendarGrid = document.getElementById('calendarGrid');
+        const yearSelect = document.getElementById('yearSelect');
+        const monthSelect = document.getElementById('monthSelect');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                themeIcon.innerText = '🌙';
+            } else {
+                html.classList.add('dark');
+                themeIcon.innerText = '☀️';
+            }
+        }
+
+        function renderCalendar() {
+            const year = parseInt(yearSelect.value);
+            const month = parseInt(monthSelect.value);
+            calendarGrid.innerHTML = '';
+            
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            for (let i = 0; i < firstDay; i++) {
+                calendarGrid.appendChild(document.createElement('div'));
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayBtn = document.createElement('button');
+                dayBtn.innerText = day;
+                
+                const currentDayOfWeek = new Date(year, month, day).getDay();
+                let colorClass = "bg-white dark:bg-slate-700/40 text-slate-900 dark:text-white border-slate-100 dark:border-transparent hover:bg-aquaDeep hover:text-white";
+                
+                if (currentDayOfWeek === 0) { // Sunday (Now Aqua Deep light)
+                    colorClass = "bg-aquaDeep/10 text-aquaDeep border-aquaDeep/20 hover:bg-aquaDeep hover:text-white";
+                } else if (currentDayOfWeek === 6) { // Saturday
+                    colorClass = "bg-aquaNeon/10 text-aquaDeep dark:text-aquaNeon border-aquaNeon/30 hover:bg-aquaNeon hover:text-white";
+                }
+
+                dayBtn.className = `w-12 h-12 md:w-16 md:h-16 flex items-center justify-center rounded-full transition-all font-black text-sm md:text-2xl border-2 hover:scale-110 active:scale-95 shadow-sm ${colorClass}`;
+                
+                dayBtn.onclick = () => {
+                    document.getElementById('noteTitle').value = `${day} ${monthSelect.options[month].text} ${year}`;
+                    document.getElementById('notes').scrollIntoView();
+                };
+                calendarGrid.appendChild(dayBtn);
+            }
+        }
+
+        function addNote() {
+            const title = document.getElementById('noteTitle').value;
+            const content = document.getElementById('noteContent').value;
+
+            if (title && content) {
+                const note = {
+                    id: Date.now(),
+                    title,
+                    content,
+                    date: new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })
+                };
+                notes.push(note);
+                updateUI();
+                document.getElementById('noteTitle').value = '';
+                document.getElementById('noteContent').value = '';
+            }
+        }
+
+        function deleteNote(id) {
+            notes = notes.filter(n => n.id !== id);
+            updateUI();
+        }
+
+        function updateUI() {
+            const notesList = document.getElementById('notesList');
+            const totalNotes = document.getElementById('totalNotes');
+
+            totalNotes.innerText = notes.length;
+
+            if (notes.length === 0) {
+                notesList.innerHTML = '<p class="text-slate-400 italic font-medium text-center py-20">Scanning for logs... No data detected.</p>';
+                return;
+            }
+
+            notesList.innerHTML = notes.map(note => `
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-[2.5rem] shadow-xl border-l-[12px] border-aquaDeep border-r-[12px] border-aquaNeon flex justify-between items-center transition-all hover:scale-[1.02] relative group">
+                    <div>
+                        <h4 class="font-black text-2xl text-slate-900 dark:text-white uppercase tracking-tighter">${note.title}</h4>
+                        <p class="text-slate-600 dark:text-slate-400 mt-3 font-medium leading-relaxed">${note.content}</p>
+                        <div class="flex items-center gap-4 mt-6">
+                             <div class="flex gap-1">
+                                <span class="w-1.5 h-6 bg-aquaDeep rounded-full"></span>
+                                <span class="w-1.5 h-6 bg-aquaNeon rounded-full"></span>
+                                <span class="w-1.5 h-6 bg-aquaLight rounded-full"></span>
+                             </div>
+                             <span class="text-[10px] text-slate-400 font-black uppercase tracking-[0.2em]">${note.date}</span>
+                        </div>
+                    </div>
+                    <button onclick="deleteNote(${note.id})" class="p-4 bg-slate-50 dark:bg-slate-700/50 text-slate-400 hover:text-red-500 transition-all rounded-[1.5rem] shadow-inner">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        yearSelect.addEventListener('change', renderCalendar);
+        monthSelect.addEventListener('change', renderCalendar);
+        window.onload = renderCalendar;
+    </script>
+</body>
+</html>
